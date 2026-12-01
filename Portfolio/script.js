@@ -1,0 +1,80 @@
+// =====================================================================
+// 1. NAVIGATION ENTRE LES ONGLETS
+// =====================================================================
+
+// On récupère tous les boutons du menu et toutes les sections
+const boutons = document.querySelectorAll(".lien-menu");
+const onglets = document.querySelectorAll(".onglet");
+
+// Affiche l'onglet dont l'identifiant (id) est passé en paramètre
+function afficherOnglet(id) {
+  // On cache toutes les sections
+  onglets.forEach(function (section) {
+    section.classList.remove("active");
+  });
+  // On affiche seulement la section demandée
+  document.getElementById(id).classList.add("active");
+
+  // On met en couleur le bouton correspondant dans le menu
+  boutons.forEach(function (bouton) {
+    bouton.classList.toggle("actif", bouton.dataset.onglet === id);
+  });
+}
+
+// Pour chaque bouton : au clic, on affiche l'onglet indiqué dans data-onglet
+boutons.forEach(function (bouton) {
+  bouton.addEventListener("click", function () {
+    afficherOnglet(bouton.dataset.onglet);
+  });
+});
+
+// =====================================================================
+// 2. VEILLE TECHNOLOGIQUE
+// =====================================================================
+const articlesVeille = [
+  {
+    titre: "Campagne React2Keys : vol massif de clés API et secrets via la faille React2Shell (CVE-2025-55182)",
+    source: "Solutions Numériques",
+    date: "2026-11-30",
+    lien: "https://www.solutions-numeriques.com/react2keys-les-pirates-derobent-50-000-identifiants-et-utilisent-les-ressources-de-leurs-victimes/",
+    resume: "Entre le 9 et le 19 novembre 2026, la campagne automatisée React2Keys a exploité la vulnérabilité critique CVE-2025-55182 (RCE sans authentification sur React Server Components / Next.js) pour exfiltrer plus de 50 000 identifiants (cloud, bases de données, GitHub, clés API IA comme OpenAI, Anthropic et Gemini) sur plus de 19 000 hôtes dans plus de 400 organisations, tout en déployant une persistance SSH.",
+    interet: "Cela montre qu'une vulnérabilité déjà patchée reste fortement exploitée lorsqu'elle est automatisée et couplée à l'IA, et rappelle qu'il ne suffit pas de mettre à jour les applications web (React/Next.js) ou serveurs — il faut aussi vérifier l'absence de persistance (comme une clé SSH ajoutée) et effectuer une rotation complète de tous les secrets potentiellement exposés."
+  },
+  {
+    titre: "NFS2ROOT (CVE-2026-99362) : une faille NFS Linux vieille de 12 ans permettant un accès root à distance",
+    source: "Dataconomy FR",
+    date: "2026-11-30",
+    lien: "https://fr.dataconomy.com/2026/11/30/une-faille-nfs-linux-vieille-de-12-ans-permet-a-des-attaquants-distants-dobtenir-un-acces-root-2/",
+    resume: "Publiée le 19 novembre 2026 et décrite comme NFS2ROOT par OpenSec, la vulnérabilité critique CVE-2026-99362 est une écriture hors limites dans le tas (heap out-of-bounds write) du serveur NFS du noyau Linux (nfsd) présente depuis 2014 (noyaux 3.16+). Elle permet à un attaquant distant non authentifié de corrompre la mémoire du noyau et d'obtenir les droits root via NFSv4.1/4.2 sur le port TCP 2049, sans exploitation active signalée à ce stade.",
+    interet: "Cela montre qu'un composant cœur du système (le serveur NFS dans le noyau Linux) peut abriter pendant plus de dix ans une faille critique d'accès root, et rappelle l'importance de la mise à jour des noyaux, du filtrage réseau (port TCP 2049), de la désactivation des services inutiles et de la surveillance des logs noyau."  
+  },
+  {
+    titre: "Des attaquants exploitent une faille critique de Drupal (CVE-2026-132165) pour prendre le contrôle de sites web",
+    source: "ITdaily",
+    date: "2026-30-11",
+    lien: "https://itdaily.fr/nouvelles/securite/faille-drupal-installateur-exploitee/",
+    resume: "Une vulnérabilité très critique référencée CVE-2026-132165, corrigée par la Drupal Security Team le 18 novembre, fait l'objet d'exploitations par des attaquants cherchant à prendre le contrôle de sites web Drupal sans authentification.",
+    interet: "Cela illustre la rapidité avec laquelle les vulnérabilités critiques de CMS web sont exploitées après leur divulgation ou correctif, et souligne l'importance d'une veille régulière et de l'application rapide des mises à jour de sécurité sur les applications hébergées."    
+  }
+];
+
+// Construit le HTML de chaque article et l'insère dans la page
+function afficherVeille() {
+  const zone = document.getElementById("liste-veille");
+  let html = "";
+  articlesVeille.forEach(function (article) {
+    html += `
+      <article class="carte">
+        <h3>${article.titre}</h3>
+        <p class="date-article">${article.source} | ${article.date}</p>
+        <p><strong>Résumé :</strong> ${article.resume}</p>
+        <p><strong>Intérêt :</strong> ${article.interet}</p>
+        <a href="${article.lien}" target="_blank">Lire l'article</a>
+      </article>`;
+  });
+  zone.innerHTML = html;
+}
+
+// Au chargement de la page : on affiche la veille et l'onglet Accueil
+afficherVeille();
+afficherOnglet("accueil");
