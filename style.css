@@ -122,15 +122,7 @@ header {
 
   #menu-principal.ouvert {
     display: flex;
-  }
-
-  #menu-principal .lien-menu {
-    width: 100%;
-    text-align: left;
-  }
-  #menu-principal.ouvert {
-    display: flex;
-    background-color: var(--surface-color); /* fond sombre contrasté avec le fond principal */
+    background-color: var(--surface-color); /* fond contrasté avec le fond principal */
     border-top: 1px solid var(--border-color);
     border-bottom: 1px solid var(--border-color);
     padding: 10px 16px;
@@ -145,7 +137,6 @@ header {
     border-radius: 6px;
   }
 }
-
 
 .logo { font-weight: bold; font-size: 1.3em; margin: 0; color: var(--accent-color); }
 
@@ -231,7 +222,7 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
 
 .ville{
   font-style: italic;
-  color: #f8c24d;
+  color: var(--accent-color);
 }
 
 .version-pc i {
@@ -242,6 +233,21 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
 .version-mobile {
   display: none;
 }
+
+.bouton-haut { position: fixed; 
+  right: 20px; 
+  bottom: 20px; 
+  width: 45px; 
+  height: 45px; 
+  border-radius: 50%; 
+  border: none; 
+  background: var(--couleur-accent); 
+  color: var(--couleur-texte); 
+  font-size: 1.3em; 
+  cursor: pointer; 
+  display: none; } 
+
+.bouton-haut.visible { display: block; } 
 
 /* ==== Sur téléphone : uniquement les icônes cliquables ==== */
 @media (max-width: 768px) {

@@ -83,7 +83,25 @@ if (boutonTheme) {
 }
 
 // =====================================================================
-// 4. VEILLE TECHNOLOGIQUE
+// 4. BOUTON REVENIR EN HAUT
+// =====================================================================
+
+const boutonHaut = document.getElementById("haut"); 
+
+window.addEventListener("scroll", function () { 
+
+  boutonHaut.classList.toggle("visible", window.scrollY > 300); 
+
+}); 
+
+boutonHaut.addEventListener("click", function () { 
+
+  window.scrollTo({ top: 0, behavior: "smooth" }); 
+
+}); 
+
+// =====================================================================
+// 5. VEILLE TECHNOLOGIQUE
 // =====================================================================
 const articlesVeille = [
   {
