@@ -4,7 +4,7 @@
 const boutons = document.querySelectorAll(".lien-menu");
 const onglets = document.querySelectorAll(".onglet");
 
-function afficherOnglet(id, mettreAJourHash = true) {
+function afficherOnglet(id, mettreAJourHash = true, cibleId = "") {
   const cible = document.getElementById(id) || document.getElementById("accueil");
   if (!cible) return;
 
@@ -23,12 +23,20 @@ function afficherOnglet(id, mettreAJourHash = true) {
     history.replaceState(null, "", "#" + idValide);
   }
 
+  if (cibleId) {
+    const elementCible = document.getElementById(cibleId);
+    if (elementCible) {
+      elementCible.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+  }
+
   window.scrollTo({ top: 0 });
 }
 
 boutons.forEach(function (bouton) {
   bouton.addEventListener("click", function () {
-    afficherOnglet(bouton.dataset.onglet);
+    afficherOnglet(bouton.dataset.onglet, true, bouton.dataset.cible || "");
   });
 });
 
