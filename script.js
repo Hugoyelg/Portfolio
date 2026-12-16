@@ -50,7 +50,7 @@ if (boutonBurger && menuPrincipal) {
 }
 
 // =====================================================================
-// 3. BOUTON MODE CLAIR/SOMBRE
+// 3. BOUTON MODE CLAIR
 // =====================================================================
 
 const boutonTheme = document.getElementById("theme");
@@ -86,19 +86,17 @@ if (boutonTheme) {
 // 4. BOUTON REVENIR EN HAUT
 // =====================================================================
 
-const boutonHaut = document.getElementById("haut"); 
+const boutonHaut = document.getElementById("haut");
 
-window.addEventListener("scroll", function () { 
+if (boutonHaut) {
+  window.addEventListener("scroll", function () {
+    boutonHaut.classList.toggle("visible", window.scrollY > 300);
+  }, { passive: true });
 
-  boutonHaut.classList.toggle("visible", window.scrollY > 300); 
-
-}); 
-
-boutonHaut.addEventListener("click", function () { 
-
-  window.scrollTo({ top: 0, behavior: "smooth" }); 
-
-}); 
+  boutonHaut.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
 
 // =====================================================================
 // 5. VEILLE TECHNOLOGIQUE
@@ -118,7 +116,7 @@ const articlesVeille = [
     date: "30/11/2026",
     lien: "https://fr.dataconomy.com/2026/11/30/une-faille-nfs-linux-vieille-de-12-ans-permet-a-des-attaquants-distants-dobtenir-un-acces-root-2/",
     resume: "Publiée le 19 novembre 2026 et décrite comme NFS2ROOT par OpenSec, la vulnérabilité critique CVE-2026-99362 est une écriture hors limites dans le tas (heap out-of-bounds write) du serveur NFS du noyau Linux (nfsd) présente depuis 2014 (noyaux 3.16+). Elle permet à un attaquant distant non authentifié de corrompre la mémoire du noyau et d'obtenir les droits root via NFSv4.1/4.2 sur le port TCP 2049, sans exploitation active signalée à ce stade.",
-    interet: "Cela montre qu'un composant cœur du système (le serveur NFS dans le noyau Linux) peut abriter pendant plus de dix ans une faille critique d'accès root, et rappelle l'importance de la mise à jour des noyaux, du filtrage réseau (port TCP 2049), de la désactivation des services inutiles et de la surveillance des logs noyau."  
+    interet: "Cela montre qu'un composant cœur du système (le serveur NFS dans le noyau Linux) peut abriter pendant plus de dix ans une faille critique d'accès root, et rappelle l'importance de la mise à jour des noyaux, du filtrage réseau (port TCP 2049), de la désactivation des services inutiles et de la surveillance des logs noyau."
   },
   {
     titre: "Des attaquants exploitent une faille critique de Drupal (CVE-2026-132165) pour prendre le contrôle de sites web",
@@ -126,15 +124,19 @@ const articlesVeille = [
     date: "30/11/2026",
     lien: "https://itdaily.fr/nouvelles/securite/faille-drupal-installateur-exploitee/",
     resume: "Une vulnérabilité très critique référencée CVE-2026-132165, corrigée par la Drupal Security Team le 18 novembre, fait l'objet d'exploitations par des attaquants cherchant à prendre le contrôle de sites web Drupal sans authentification.",
-    interet: "Cela illustre la rapidité avec laquelle les vulnérabilités critiques de CMS web sont exploitées après leur divulgation ou correctif, et souligne l'importance d'une veille régulière et de l'application rapide des mises à jour de sécurité sur les applications hébergées."    
+    interet: "Cela illustre la rapidité avec laquelle les vulnérabilités critiques de CMS web sont exploitées après leur divulgation ou correctif, et souligne l'importance d'une veille régulière et de l'application rapide des mises à jour de sécurité sur les applications hébergées."
   }
 ];
 
-// Construit le HTML de chaque article et l'insère dans la page
-function afficherVeille() {
+// Construit le HTML de chaque article (ou d'une liste filtrée) et l'insère dans la page
+function afficherVeille(liste) {
   const zone = document.getElementById("liste-veille");
+  if (liste.length === 0) {
+    zone.innerHTML = "<p>Aucun article ne correspond.</p>";
+    return;
+  }
   let html = "";
-  articlesVeille.forEach(function (article) {
+  liste.forEach(function (article) {
     html += `
       <article class="carte">
         <h3>${article.titre}</h3>
@@ -147,6 +149,19 @@ function afficherVeille() {
   zone.innerHTML = html;
 }
 
+document.getElementById("recherche-veille").addEventListener("input", function () {
+  const mot = this.value.toLowerCase();
+  const resultats = articlesVeille.filter(function (article) {
+    return (article.titre + " " + article.resume).toLowerCase().includes(mot);
+  });
+  afficherVeille(resultats);
+});
+
 // Au chargement de la page : on affiche la veille et l'onglet Accueil
-afficherVeille();
+afficherVeille(articlesVeille);
 afficherOnglet("accueil");
+
+// =====================================================================
+// 6. ANNEE DANS LE FOOTER
+// =====================================================================
+document.getElementById("annee").textContent = new Date().getFullYear();
