@@ -10,6 +10,11 @@
   <link rel="stylesheet" href="style.css">
   <!-- Importation des icônes pour la partie contact -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230F172A'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='55' fill='%23f8c24d'>HG</text></svg>">
+  <meta name="description" content="Portfolio de Hugo GLEY, étudiant en BTS SIO option SLAM — projets, veille technologique et contact.">
+  <meta property="og:title" content="Portfolio — Hugo GLEY | BTS SIO SLAM">
+  <meta property="og:description" content="Découvrez mes projets, ma veille technologique et mon parcours en BTS SIO option SLAM.">
+  <meta property="og:type" content="website">
 </head>
 <body>
 
@@ -159,8 +164,10 @@
       <p><strong>Sujet :</strong> L'IA générative dans le développement logiciel : gains de productivité, limites et enjeux de sécurité du code</p>
       <p><strong>Outils :</strong> Google Alerts (mots clés : IA developpement logiciel sécurité, code généré par IA vulnérabilités), flux RSS techniques</p>
       <img src="capture/capture_veille.png" class="capture">
-      <!-- La liste des articles est remplie automatiquement à partir du tableau articlesVeille -->
+      
+      <!-- La liste des articles est remplie automatiquement à partir du tableau articlesVeille et affiche le nombre d'articles trouvés -->
       <input type="search" id="recherche-veille" placeholder="Rechercher un article"> 
+      <p id="compteur-veille" class="date-article"></p>
       <div id="liste-veille"></div>
     </section>
 

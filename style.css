@@ -40,6 +40,10 @@ a:hover {
   text-decoration: underline;
 }
 
+body, header,.carte {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
 /* =====================================================================
    2. EN-TÊTE, NAVIGATION & BOUTON THÈME
    ===================================================================== */
@@ -89,11 +93,14 @@ nav {
   color: var(--text-color);
   border-radius: 20px;
   padding: 6px 14px;
+  min-width: 150px;
   font: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 /* Bouton burger masqué sur ordinateur */
@@ -286,6 +293,10 @@ footer {
 .date-article {
   color: var(--muted-color);
   font-size: 0.9em;
+}
+
+#compteur-veille {
+  margin: 8px 0 12px 0;
 }
 
 /* =====================================================================

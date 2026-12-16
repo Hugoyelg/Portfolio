@@ -1,31 +1,42 @@
 // =====================================================================
 // 1. NAVIGATION ENTRE LES ONGLETS
 // =====================================================================
-
-// On récupère tous les boutons du menu et toutes les sections
 const boutons = document.querySelectorAll(".lien-menu");
 const onglets = document.querySelectorAll(".onglet");
 
-// Affiche l'onglet dont l'identifiant (id) est passé en paramètre
-function afficherOnglet(id) {
-  // On cache toutes les sections
+function afficherOnglet(id, mettreAJourHash = true) {
+  const cible = document.getElementById(id) || document.getElementById("accueil");
+  if (!cible) return;
+
+  const idValide = cible.id;
+
   onglets.forEach(function (section) {
     section.classList.remove("active");
   });
-  // On affiche seulement la section demandée
-  document.getElementById(id).classList.add("active");
+  cible.classList.add("active");
 
-  // On met en couleur le bouton correspondant dans le menu
   boutons.forEach(function (bouton) {
-    bouton.classList.toggle("actif", bouton.dataset.onglet === id);
+    bouton.classList.toggle("actif", bouton.dataset.onglet === idValide);
   });
+
+  if (mettreAJourHash && window.location.hash !== "#" + idValide) {
+    history.replaceState(null, "", "#" + idValide);
+  }
+
+  window.scrollTo({ top: 0 });
 }
 
-// Pour chaque bouton : au clic, on affiche l'onglet indiqué dans data-onglet
 boutons.forEach(function (bouton) {
   bouton.addEventListener("click", function () {
     afficherOnglet(bouton.dataset.onglet);
   });
+});
+
+window.addEventListener("hashchange", function () {
+  const hashId = window.location.hash.replace("#", "");
+  if (hashId) {
+    afficherOnglet(hashId, false);
+  }
 });
 
 // =====================================================================
@@ -34,18 +45,33 @@ boutons.forEach(function (bouton) {
 const boutonBurger = document.querySelector(".burger");
 const menuPrincipal = document.getElementById("menu-principal");
 
+function fermerMenuBurger() {
+  if (!boutonBurger || !menuPrincipal) return;
+  menuPrincipal.classList.remove("ouvert");
+  boutonBurger.setAttribute("aria-expanded", "false");
+}
+
 if (boutonBurger && menuPrincipal) {
-  boutonBurger.addEventListener("click", function () {
+  boutonBurger.addEventListener("click", function (e) {
+    e.stopPropagation();
     const estOuvert = menuPrincipal.classList.toggle("ouvert");
     boutonBurger.setAttribute("aria-expanded", estOuvert);
   });
 
-  // Ferme le menu automatiquement après avoir cliqué sur un onglet
   boutons.forEach(function (bouton) {
-    bouton.addEventListener("click", function () {
-      menuPrincipal.classList.remove("ouvert");
-      boutonBurger.setAttribute("aria-expanded", "false");
-    });
+    bouton.addEventListener("click", fermerMenuBurger);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!menuPrincipal.contains(e.target) && !boutonBurger.contains(e.target)) {
+      fermerMenuBurger();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      fermerMenuBurger();
+    }
   });
 }
 
@@ -131,10 +157,23 @@ const articlesVeille = [
 // Construit le HTML de chaque article (ou d'une liste filtrée) et l'insère dans la page
 function afficherVeille(liste) {
   const zone = document.getElementById("liste-veille");
+  const compteur = document.getElementById("compteur-veille");
+
+  if (compteur) {
+    if (liste.length === 0) {
+      compteur.textContent = "0 article trouvé";
+    } else if (liste.length === articlesVeille.length) {
+      compteur.textContent = liste.length + (liste.length > 1 ? " articles affichés" : " article affiché");
+    } else {
+      compteur.textContent = liste.length + " résultat(s) sur " + articlesVeille.length;
+    }
+  }
+
   if (liste.length === 0) {
     zone.innerHTML = "<p>Aucun article ne correspond.</p>";
     return;
   }
+
   let html = "";
   liste.forEach(function (article) {
     html += `
@@ -143,7 +182,7 @@ function afficherVeille(liste) {
         <p class="date-article">${article.source} | ${article.date}</p>
         <p><strong>Résumé :</strong> ${article.resume}</p>
         <p><strong>Intérêt :</strong> ${article.interet}</p>
-        <a href="${article.lien}" target="_blank">Lire l'article</a>
+        <a href="${article.lien}" target="_blank" rel="noopener">Lire l'article</a>
       </article>`;
   });
   zone.innerHTML = html;
@@ -159,7 +198,8 @@ document.getElementById("recherche-veille").addEventListener("input", function (
 
 // Au chargement de la page : on affiche la veille et l'onglet Accueil
 afficherVeille(articlesVeille);
-afficherOnglet("accueil");
+const ongletInitial = window.location.hash.replace("#", "") || "accueil";
+afficherOnglet(ongletInitial, false);
 
 // =====================================================================
 // 6. ANNEE DANS LE FOOTER
