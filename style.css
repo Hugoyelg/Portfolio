@@ -234,19 +234,39 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
   display: none;
 }
 
-.bouton-haut { position: fixed; 
-  right: 20px; 
-  bottom: 20px; 
-  width: 45px; 
-  height: 45px; 
-  border-radius: 50%; 
-  border: none; 
-  background: var(--couleur-accent); 
-  color: var(--couleur-texte); 
-  font-size: 1.3em; 
-  cursor: pointer; 
-  display: none; } 
+.bouton-haut {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--accent-color);
+  color: #0F172A;
+  font-size: 1.15em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, box-shadow 0.2s ease;
+  z-index: 90;
+}
 
+.bouton-haut.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.bouton-haut:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+}
 .bouton-haut.visible { display: block; } 
 
 /* ==== Sur téléphone : uniquement les icônes cliquables ==== */
@@ -279,6 +299,15 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
 
   .version-mobile i {
     font-size: 28px;
+  }
+
+  .bouton-haut {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 }
 
