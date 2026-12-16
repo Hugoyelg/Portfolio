@@ -114,31 +114,185 @@
     <!-- ===== ONGLET E5 ===== -->
     <section id="e5" class="onglet">
       <h2>Épreuve E5 : compétences du Bloc 1</h2>
-      <table>
-        <tr><th>Compétence</th><th>Réalisations (preuves)</th></tr>
-        <tr><td>Gérer le patrimoine informatique</td><td>TP 2 : Système de fichiers</td></tr>
-        <tr><td>Répondre aux incidents et aux demandes d'assistance et d'évolution</td><td>À venir</td></tr>
-        <tr><td>Développer la présence en ligne de l'organisation</td><td>À venir</td></tr>
-        <tr><td>Travailler en mode projet</td><td>À venir</td></tr>
-        <tr><td>Mettre à disposition des utilisateurs un service informatique</td><td>À venir</td></tr>
-        <tr><td>Organiser son développement professionnel</td><td>Ce portfolio, ma veille technologique</td></tr>
-      </table>
+      
+      <div class="table-responsive">
+        <table class="tableau-competences">
+          <thead>
+            <tr>
+              <th>Réalisations</th>
+              <th title="Gérer le patrimoine informatique">C1</th>
+              <th title="Répondre aux incidents et aux demandes d'assistance et d'évolution">C2</th>
+              <th title="Développer la présence en ligne de l'organisation">C3</th>
+              <th title="Travailler en mode projet">C4</th>
+              <th title="Mettre à disposition des utilisateurs un service informatique">C5</th>
+              <th title="Organiser son développement professionnel">C6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mise en ligne de mon portfolio</td>
+              <td></td>
+              <td></td>
+              <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              <td></td>
+              <td></td>
+              <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+            </tr>
+            <tr>
+              <td>TP Système de fichiers (Unix et langage C)</td>
+              <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Veille technologique</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legende">
+        <strong>C1 :</strong> Gérer le patrimoine informatique ·
+        <strong>C2 :</strong> Répondre aux incidents et aux demandes d'assistance et d'évolution ·
+        <strong>C3 :</strong> Développer la présence en ligne de l'organisation ·
+        <strong>C4 :</strong> Travailler en mode projet ·
+        <strong>C5 :</strong> Mettre à disposition des utilisateurs un service informatique ·
+        <strong>C6 :</strong> Organiser son développement professionnel
+      </p>
 
       <article class="carte">
         <h3>Réalisation 1 : Mise en ligne de mon portfolio</h3>
-        <p><strong>Contexte :</strong> Projet demandé en BTS SIO 1re année, module U5 </p>
-        <p><strong>Besoin ou objectif :</strong> Présenter mon profil et mes compétences au jury et aux recruteurs</p>
-        <p><strong>Outils et technologies :</strong> VS Code, HTML, CSS, Javascript, GitHub Pages</p>
-        <p><strong>Étapes réalisées :</strong> Plan du site, création des 8 onglets, rédaction des contenus, tests sur téléphone, publication</p>
-        <p><strong>Résultat et preuves :</strong>
-          <img src="capture/capture-accueil.png" alt="Capture de l'accueil" class="capture">
-        </p>
-        <p><strong>Compétences mobilisées :</strong> Organiser son développement professionnel ; Développer la présence en ligne de l'organisation</p>
+
+        <h4>Identification &amp; cadre du projet</h4>
+        <div class="table-responsive">
+          <table>
+            <tbody>
+              <tr>
+                <th>Période &amp; cadre</th>
+                <td>Décembre 2026 — Projet BTS SIO 1re année (module U5)</td>
+              </tr>
+              <tr>
+                <th>Contexte et besoin</th>
+                <td>Présenter mon parcours, mes compétences et mes réalisations professionnelles au jury et aux recruteurs à travers un site accessible sur ordinateur comme sur téléphone, proposant un thème sombre/clair, une recherche rapide dans la veille technologique et une consultation lisible des preuves.</td>
+              </tr>
+              <tr>
+                <th>Environnement technique</th>
+                <td>HTML5, CSS3, JavaScript, Font Awesome 6, VS Code, outils de développement navigateur, Git et GitHub Pages</td>
+              </tr>
+              <tr>
+                <th>Lien du dépôt</th>
+                <td><a href="https://github.com/Hugoyelg/Portfolio" target="_blank" rel="noopener">github.com/Hugoyelg/Portfolio</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Étapes de réalisation</h4>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Étape</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Architecture &amp; navigation</td>
+                <td>Structuration des 8 onglets (<code>Accueil</code>, <code>Parcours</code>, <code>BTS SIO</code>, <code>Ecole &amp; Entreprise</code>, <code>E5</code>, <code>E6</code>, <code>Veille</code>, <code>Contact</code>) dans <code>index.html</code> et gestion de l'affichage dynamique avec mémorisation de l'onglet actif dans l'URL via <code>script.js</code>.</td>
+              </tr>
+              <tr>
+                <td>2. Thème &amp; responsive</td>
+                <td>Mise en place des variables CSS (<code>:root</code> et <code>body.clair</code>) pour basculer entre mode sombre et mode clair, avec adaptation mobile (menu burger, cartes compactes, badges techniques et tableaux adaptatifs).</td>
+              </tr>
+              <tr>
+                <td>3. Fonctionnalités interactives</td>
+                <td>Ajout d'une recherche en direct et d'un compteur d'articles dans la Veille technologique, d'une visionneuse plein écran (lightbox) au clic sur les captures <code>.capture</code>, d'un bouton de copie de l'e-mail et d'un bouton de retour en haut.</td>
+              </tr>
+              <tr>
+                <td>4. Tests &amp; déploiement</td>
+                <td>Tests en local et sur mobile, corrections CSS/icônes et publication sur GitHub Pages via <code>commit</code> et <code>push</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Tests et résultats</h4>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Test réalisé</th>
+                <th>Résultat attendu</th>
+                <th>Résultat obtenu</th>
+                <th>OK ?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Basculer entre mode sombre et mode clair</td>
+                <td>Les couleurs s'adaptent et le bouton garde une taille stable</td>
+                <td>Couleurs mises à jour et bouton aligné sans décalage</td>
+                <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              </tr>
+              <tr>
+                <td>Rechercher un mot-clé dans la veille (minuscules / majuscules)</td>
+                <td>Filtrage insensible à la casse et mise à jour du compteur</td>
+                <td>Articles filtrés et compteur actualisé</td>
+                <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              </tr>
+              <tr>
+                <td>Cliquer sur une capture d'écran (<code>.capture</code>)</td>
+                <td>Ouverture en plein écran (fermeture au clic ou avec <code>Échap</code>)</td>
+                <td>Visionneuse affichée et fermée proprement</td>
+                <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              </tr>
+              <tr>
+                <td>Tester l'affichage sur téléphone (<code>&lt;= 768px</code>)</td>
+                <td>Menu burger accessible, texte lisible, pas de débordement latéral</td>
+                <td>Mise en page mobile fonctionnelle</td>
+                <td><i class="fa-solid fa-check" aria-label="Validé"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Bilan</h4>
+        <div class="table-responsive">
+          <table>
+            <tbody>           
+              <tr>
+                <th>Difficultés rencontrées</th>
+                <td>Débordements horizontaux et ajustements de mise en page sur petit écran, sensibilité de la recherche aux majuscules/espaces, vérification des chemins de fichiers après publication sur GitHub Pages, et gestion du cache navigateur sur mobile.</td>
+                <tr>
+                  <th>Solutions apportées</th>
+                  <td>Correction du sélecteur universel et des media queries dans <code>style.css</code>, harmonisation des icônes sous Font Awesome 6.7 et vérification du déploiement en navigation privée.</td>
+                </tr>
+              </tr>
+              <tr>
+                <th>Compétences mobilisées</th>
+                <td>C3 — Développer la présence en ligne de l'organisation ; C6 — Organiser son développement professionnel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Résultat et preuves :</strong></p>
+        <img src="capture/capture-accueil.png" alt="Capture de l'accueil du portfolio" class="capture">
+
         <ul class="liste-badges" aria-label="Technologies utilisées">
-          <li class="badge"><i class="fa-brands fa-html5"></i>HTML5</li>
-          <li class="badge"><i class="fa-brands fa-css3-alt"></i>CSS3</li>
-          <li class="badge"><i class="fa-brands fa-js"></i>JavaScript</li>
-          <li class="badge"><i class="fa-brands fa-git"></i>Git / GitHub Pages</li>
+          <li class="badge"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</li>
+          <li class="badge"><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</li>
+          <li class="badge"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li>
+          <li class="badge"><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git / GitHub Pages</li>
         </ul>
       </article>
       <article class="carte">
@@ -147,15 +301,17 @@
         <p><strong>Besoin ou objectif :</strong>Apprendre à organiser et manipuler une arborescence en ligne de commande sous Unix, maîtriser les droits d'accès (notation symbolique et octale) et expérimenter la lecture/écriture de fichiers en C via les appels système.</p>
         <p><strong>Outils et technologies :</strong> Terminal Unix (commandes de navigation, copie, déplacement, suppression, <code>chmod</code>), compilateur C (<code>gcc</code>), appels système C (<code>open</code>, <code>read</code>, <code>write</code>, <code>lseek</code>).</p>
         <p><strong>Étapes réalisées :</strong> Création d'une arborescence en une commande (<code>Unix</code>, <code>Python</code>, sous-dossiers et fichiers), navigation avec chemins relatifs et absolus, tests de droits sur répertoires et fichiers (<code>essai_droit</code>, <code>experience</code>) et écriture de programmes C pour écrire de 0 à 10 puis extraire/écrire les nombres impairs avec et sans <code>lseek</code>.</p>
-        <p>
-          <strong>Résultat et preuves :</strong> 
+        <p><strong>Résultat et preuves :</strong></p>
           <a href="document/TP2-Système de fichiers.docx">Enoncé du TP</a>
           <img src="capture/Capture_codeC_nombre.png" alt="Capture du code C" class="capture">
           <p class="legende">Rédaction du programme C permettant de créer le fichier avec les nombres de 0 à 10</p>
           <img src="capture/Capture_impairs_avec_lseek.png" alt="Capture de réalisation de l'exercice IV" class="capture">
           <p class="legende">Compilation et exécution du programme en langage C utilisant l'appel système <code>lseek</code> pour extraire les chiffres impairs dans un fichier.</p>
-        </p>
-        <p><strong>Compétences mobilisées :</strong>Gérer le patrimoine informatique (organisation et sécurisation des accès aux fichiers), développer et tester des programmes bas niveau en C.</p>
+          <ul class="liste-badges" aria-label="Technologies utilisées">
+            <li class="badge"><i class="fa-brands fa-linux" aria-hidden="true"></i> Linux / Unix</li>
+            <li class="badge"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Terminal</li>
+            <li class="badge"><i class="fa-solid fa-code" aria-hidden="true"></i> Langage C</li>
+          </ul>      
       </article>
     </section>
 
@@ -196,14 +352,14 @@
 
         <li class="carte carte-contact">
           <a href="https://www.linkedin.com/in/hugo-gley" target="_blank" rel="noopener" class="lien-contact">
-            <i class="fa fa-linkedin-square" aria-hidden="true"></i>
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
             <span class="texte-contact">LinkedIn</span>
           </a>
         </li>
 
         <li class="carte carte-contact">
           <a href="https://github.com/Hugoyelg" target="_blank" rel="noopener" class="lien-contact">
-            <i class="fa fa-github" aria-hidden="true"></i>
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span class="texte-contact">GitHub</span>
           </a>
         </li>

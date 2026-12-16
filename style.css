@@ -255,6 +255,31 @@ footer {
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
 
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableau-competences th:not(:first-child),
+.tableau-competences td:not(:first-child) {
+  text-align: center;
+  width: 64px;
+}
+
+.tableau-competences td .fa-check {
+  color: var(--accent-color);
+  font-size: 1.05em;
+}
+
+h4 {
+  color: var(--accent-color);
+  margin: 18px 0 8px 0;
+}
+
+.carte table tbody th {
+  width: 240px;
+}
+
 /* =====================================================================
    4. ONGLET ACCUEIL
    ===================================================================== */
