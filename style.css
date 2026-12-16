@@ -280,6 +280,15 @@ h4 {
   width: 240px;
 }
 
+.coche-ok {
+  color: #22c55e;
+  font-size: 1.1em;
+}
+
+body.clair .coche-ok {
+  color: #16a34a;
+}
+
 /* =====================================================================
    4. ONGLET ACCUEIL
    ===================================================================== */
@@ -766,3 +775,59 @@ h4 {
     display: none;
   }
 }
+
+/* Transformation des tableaux larges en cartes empilées sur mobile */
+  .carte table:not(.tableau-competences),
+  .carte table:not(.tableau-competences) thead,
+  .carte table:not(.tableau-competences) tbody,
+  .carte table:not(.tableau-competences) tr,
+  .carte table:not(.tableau-competences) th,
+  .carte table:not(.tableau-competences) td,
+  #veille table,
+  #veille table thead,
+  #veille table tbody,
+  #veille table tr,
+  #veille table th,
+  #veille table td {
+    display: block;
+    width: 100%;
+  }
+
+  .carte table:not(.tableau-competences) thead,
+  #veille table thead {
+    display: none;
+  }
+
+  .carte table:not(.tableau-competences) tbody tr,
+  #veille table tbody tr {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    background: var(--bg-color);
+  }
+
+  .carte table:not(.tableau-competences) td,
+  .carte table:not(.tableau-competences) tbody th,
+  #veille table td {
+    border: none;
+    padding: 4px 0;
+    text-align: left;
+  }
+
+  .carte table:not(.tableau-competences) tbody th {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    font-size: 0.9em;
+    padding: 4px 0 2px 0;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label) " : ";
+    display: block;
+    font-weight: bold;
+    color: var(--accent-color);
+    font-size: 0.85em;
+    margin-bottom: 2px;
+  }
