@@ -231,7 +231,7 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
 
 .ville{
   font-style: italic;
-  color: #f8c24d;
+  color: var(--accent-color);
 }
 
 .version-pc i {
