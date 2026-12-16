@@ -88,7 +88,7 @@ function mettreAJourBoutonTheme() {
   const texte = boutonTheme.querySelector(".texte-theme");
 
   if (icone) {
-    icone.className = estClair ? "fa fa-moon-o" : "fa fa-sun-o";
+    icone.className = estClair ? "fa-solid fa-moon" : "fa-solid fa-sun";
   }
   if (texte) {
     texte.textContent = estClair ? "Mode sombre" : "Mode clair";
@@ -213,7 +213,7 @@ const boutonCopierMail = document.getElementById("copier-mail");
 
 if (boutonCopierMail) {
   boutonCopierMail.addEventListener("click", function () {
-    const adresse = "gleyhugo6@gmail.com";
+    const adresse = "hugo.gley@edu.nexa.fr";
     const texteCopier = boutonCopierMail.querySelector(".texte-copier");
 
     navigator.clipboard.writeText(adresse).then(function () {
@@ -227,5 +227,56 @@ if (boutonCopierMail) {
     }).catch(function () {
       window.location.href = "mailto:" + adresse;
     });
+  });
+}
+
+// =====================================================================
+// 8. VISIONNEUSE (LIGHTBOX) POUR LES CAPTURES
+// =====================================================================
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxLegende = document.getElementById("lightbox-legende");
+const boutonFermerLightbox = document.getElementById("fermer-lightbox");
+const captures = document.querySelectorAll(".capture");
+
+function ouvrirLightbox(img) {
+  if (!lightbox || !lightboxImage) return;
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt || "Capture agrandie";
+  if (lightboxLegende) {
+    lightboxLegende.textContent = img.alt || "";
+  }
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function fermerLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  if (lightboxImage) lightboxImage.src = "";
+  document.body.style.overflow = "";
+}
+
+if (lightbox && captures.length > 0) {
+  captures.forEach(function (img) {
+    img.addEventListener("click", function () {
+      ouvrirLightbox(img);
+    });
+  });
+
+  if (boutonFermerLightbox) {
+    boutonFermerLightbox.addEventListener("click", fermerLightbox);
+  }
+
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox) {
+      fermerLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !lightbox.hidden) {
+      fermerLightbox();
+    }
   });
 }
