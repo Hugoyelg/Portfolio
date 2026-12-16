@@ -374,13 +374,17 @@ footer {
   }
 
   .bouton-theme {
-    padding: 6px 10px;
-    border-radius: 50%;
-    width: 38px;
-    height: 38px;
-    min-width: 0;
-    justify-content: center;
-  }
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      max-width: 38px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
   .bouton-theme i {
     font-size: 20px;
