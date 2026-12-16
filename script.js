@@ -167,7 +167,7 @@ afficherOnglet("accueil");
 document.getElementById("annee").textContent = new Date().getFullYear();
 
 // =====================================================================
-// 7. COPIER L'ADRESSE E-MAIL (ONGLET CONTACT)
+// 7.COPIER L'ADRESSE E-MAIL (ONGLET CONTACT)
 // =====================================================================
 const boutonCopierMail = document.getElementById("copier-mail");
 
