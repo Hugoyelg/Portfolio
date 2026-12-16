@@ -280,3 +280,68 @@ if (lightbox && captures.length > 0) {
     }
   });
 }
+
+// =====================================================================
+// 9. CARROUSEL DE CAPTURES (RÉALISATIONS E5 / E6)
+// =====================================================================
+const carrousels = document.querySelectorAll(".carrousel");
+
+carrousels.forEach(function (carrousel) {
+  const slides = carrousel.querySelectorAll(".slide");
+  const btnPrecedent = carrousel.querySelector(".precedent");
+  const btnSuivant = carrousel.querySelector(".suivant");
+  const compteur = carrousel.querySelector(".carrousel-compteur");
+  const conteneurPoints = carrousel.querySelector(".carrousel-points");
+  let indexActuel = 0;
+
+  if (slides.length === 0) return;
+
+  // Masquer les flèches s'il n'y a qu'une seule image
+  if (slides.length === 1) {
+    if (btnPrecedent) btnPrecedent.style.display = "none";
+    if (btnSuivant) btnSuivant.style.display = "none";
+  }
+
+  // Générer un point par slide
+  slides.forEach(function (_, i) {
+    if (!conteneurPoints) return;
+    const point = document.createElement("button");
+    point.type = "button";
+    point.className = "carrousel-point" + (i === 0 ? " active" : "");
+    point.setAttribute("aria-label", "Afficher l'image " + (i + 1));
+    point.addEventListener("click", function () {
+      allerASlide(i);
+    });
+    conteneurPoints.appendChild(point);
+  });
+
+  const points = carrousel.querySelectorAll(".carrousel-point");
+
+  function allerASlide(nouvelIndex) {
+    indexActuel = (nouvelIndex + slides.length) % slides.length;
+
+    slides.forEach(function (slide, i) {
+      slide.classList.toggle("active", i === indexActuel);
+    });
+
+    points.forEach(function (point, i) {
+      point.classList.toggle("active", i === indexActuel);
+    });
+
+    if (compteur) {
+      compteur.textContent = (indexActuel + 1) + " / " + slides.length;
+    }
+  }
+
+  if (btnPrecedent) {
+    btnPrecedent.addEventListener("click", function () {
+      allerASlide(indexActuel - 1);
+    });
+  }
+
+  if (btnSuivant) {
+    btnSuivant.addEventListener("click", function () {
+      allerASlide(indexActuel + 1);
+    });
+  }
+});

@@ -417,6 +417,134 @@ h4 {
   flex-shrink: 0;
 }
 
+/* ===== Carrousel de captures ===== */
+.carrousel {
+  margin: 14px 0;
+}
+
+.carrousel-cadre {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 48px;
+}
+
+.carrousel-piste {
+  width: 100%;
+}
+
+.slide {
+  display: none;
+  margin: 0;
+  text-align: center;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide .capture {
+  margin: 0 auto 10px auto;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+.slide .legende {
+  margin: 0;
+  text-align: center;
+}
+
+.carrousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.carrousel-btn:hover {
+  background: var(--accent-color);
+  color: #0F172A;
+  border-color: var(--accent-color);
+}
+
+.carrousel-btn.precedent {
+  left: 8px;
+}
+
+.carrousel-btn.suivant {
+  right: 8px;
+}
+
+.carrousel-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.carrousel-compteur {
+  font-size: 0.85em;
+  color: var(--muted-color);
+  font-weight: bold;
+}
+
+.carrousel-points {
+  display: flex;
+  gap: 6px;
+}
+
+.carrousel-point {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.carrousel-point.active {
+  background: var(--accent-color);
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .carrousel-cadre {
+    padding: 10px 38px;
+  }
+
+  .carrousel-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85em;
+  }
+
+  .carrousel-btn.precedent {
+    left: 4px;
+  }
+
+  .carrousel-btn.suivant {
+    right: 4px;
+  }
+}
+
 /* =====================================================================
    7. ONGLET VEILLE TECHNOLOGIQUE
    ===================================================================== */
