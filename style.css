@@ -81,11 +81,11 @@ header {
 /* Affichage mobile */
 @media (max-width: 768px) {
 
-  .button-theme .texte-theme {
+  .bouton-theme .texte-theme {
     display: none; /* Masquer le texte du bouton de thème sur mobile */
   }
 
-  .button-theme {
+  .bouton-theme {
     padding: 6px 10px;
     border-radius: 50%;
     width: 38px;
@@ -95,8 +95,8 @@ header {
     justify-content: center;
   }
 
-  .button-theme i {
-    font-size: 18px;
+  .bouton-theme i {
+    font-size: 20px;
   }
 
   header {
