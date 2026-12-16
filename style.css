@@ -311,6 +311,22 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
   }
 }
 
+#recherche-veille {
+  width: 100%;
+  padding: 10px 15px;
+  margin-top: 15px;
+  font: inherit;
+  color: var(--text-color);
+  background: var(--surface-color);
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+}
+
+#recherche-veille:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
 /* ===== Légende des photos ===== */
 .legende {
   color: var(--muted-color);
