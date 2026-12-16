@@ -46,9 +46,7 @@ a:hover {
   text-decoration: underline;
 }
 
-body,
-header,
-.carte {
+body, header, .carte {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -93,6 +91,7 @@ nav {
   background: var(--accent-color);
   color: #0F172A;
   font-weight: bold;
+  cursor: default;
 }
 
 .bouton-theme {
@@ -109,6 +108,10 @@ nav {
   justify-content: center;
   gap: 6px;
   white-space: nowrap;
+}
+
+.bouton-theme:hover {
+  cursor:default ;
 }
 
 /* Bouton burger masqué sur ordinateur */
@@ -619,6 +622,10 @@ body.clair .coche-ok {
   min-width: 0;
 }
 
+.lien-contact:hover {
+  text-decoration: none;
+}
+
 .texte-contact {
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -774,8 +781,6 @@ body.clair .coche-ok {
   .bouton-copier .texte-copier {
     display: none;
   }
-}
-
 /* Transformation des tableaux larges en cartes empilées sur mobile */
   .carte table:not(.tableau-competences),
   .carte table:not(.tableau-competences) thead,
@@ -831,3 +836,4 @@ body.clair .coche-ok {
     font-size: 0.85em;
     margin-bottom: 2px;
   }
+}

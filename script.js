@@ -344,4 +344,7 @@ carrousels.forEach(function (carrousel) {
       allerASlide(indexActuel + 1);
     });
   }
+
+  // Initialiser le compteur et la première slide au chargement
+  allerASlide(0);
 });
