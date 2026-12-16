@@ -1,4 +1,6 @@
-/* ===== Variables de couleurs (Mode sombre par defaut)===== */
+/* =====================================================================
+   1. VARIABLES DE THÈME & RÉGLAGES GÉNÉRAUX
+   ===================================================================== */
 :root {
   --bg-color: #0F172A;      /* Fond de page */
   --surface-color: #1E293B; /* Cartes, tableau, en-tête */
@@ -8,8 +10,18 @@
   --border-color: #334155;  /* Bordures discrètes */
 }
 
-/* ===== Réglages généraux ===== */
-* { box-sizing: border-box; }
+body.clair {   /* en mode clair, seules les variables changent */
+  --bg-color: #F8FAFC;
+  --surface-color: #FFFFFF;
+  --accent-color: #D97706;
+  --text-color: #0F172A;
+  --muted-color: #475569;
+  --border-color: #CBD5E1;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -17,25 +29,6 @@ body {
   color: var(--text-color);
   background: var(--bg-color);
   line-height: 1.6;
-}
-
-body.clair {   /* en mode clair, seules les variables changent */ 
-  --bg-color: #F8FAFC;      
-  --surface-color: #FFFFFF; 
-  --accent-color: #D97706;  
-  --text-color: #0F172A;    
-  --muted-color: #475569;   
-  --border-color: #CBD5E1;  
-} 
-
-.bouton-theme {
-  background: none;
-  border: 2px solid var(--text-color);
-  color: var(--text-color);
-  border-radius: 20px;
-  padding: 6px 14px;
-  font: inherit;
-  cursor: pointer;
 }
 
 a {
@@ -47,7 +40,9 @@ a:hover {
   text-decoration: underline;
 }
 
-/* ===== En-tête et menu ===== */
+/* =====================================================================
+   2. EN-TÊTE, NAVIGATION & BOUTON THÈME
+   ===================================================================== */
 header {
   background: var(--surface-color);
   color: var(--text-color);
@@ -56,6 +51,49 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.3em;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lien-menu {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1em;
+  padding: 8px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.lien-menu:hover,
+.lien-menu.actif {
+  background: var(--accent-color);
+  color: #0F172A;
+  font-weight: bold;
+}
+
+.bouton-theme {
+  background: none;
+  border: 2px solid var(--text-color);
+  color: var(--text-color);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 /* Bouton burger masqué sur ordinateur */
@@ -78,98 +116,41 @@ header {
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-/* Affichage mobile */
-@media (max-width: 768px) {
-
-  .bouton-theme .texte-theme {
-    display: none; /* Masquer le texte du bouton de thème sur mobile */
-  }
-
-  .bouton-theme {
-    padding: 6px 10px;
-    border-radius: 50%;
-    width: 38px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .bouton-theme i {
-    font-size: 20px;
-  }
-
-  header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .burger {
-    display: flex;
-  }
-
-  #menu-principal {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    z-index: 100;
-  }
-
-  #menu-principal.ouvert {
-    display: flex;
-    background-color: var(--surface-color); /* fond contrasté avec le fond principal */
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    padding: 10px 16px;
-    gap: 6px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
-  }
-
-  #menu-principal .lien-menu {
-    width: 100%;
-    text-align: left;
-    padding: 10px 14px;
-    border-radius: 6px;
-  }
+/* =====================================================================
+   3. CONTENU PRINCIPAL, ONGLETS & COMPOSANTS COMMUNS
+   ===================================================================== */
+main {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 30px;
 }
 
-.logo { font-weight: bold; font-size: 1.3em; margin: 0; color: var(--accent-color); }
+.onglet {
+  display: none;
+}
 
-.surbrillant {color: var(--accent-color);}
+.onglet.active {
+  display: block;
+}
 
-nav { display: flex; flex-wrap: wrap; gap: 5px; }
-
-.lien-menu {
-  background: none;
-  border: none;
+h1, h2 {
   color: var(--text-color);
-  font-size: 1em;
-  padding: 8px 10px;
-  cursor: pointer;
-  border-radius: 5px;
 }
 
-.lien-menu:hover,
-.lien-menu.actif {
-  background: var(--accent-color);
-  color: #0F172A;
+h3 {
+  color: var(--accent-color);
+  margin-top: 0;
+  text-align: center;
+}
+
+.sous-titre {
+  color: var(--accent-color);
   font-weight: bold;
 }
 
-/* ===== Contenu ===== */
-main { max-width: 950px; margin: 0 auto; padding: 30px; }
-
-.onglet { display: none; }
-.onglet.active { display: block; }
-
-h1, h2 { color: var(--text-color); }
-h3 { color: var(--accent-color); margin-top: 0; text-align: center; }
-.sous-titre { color: var(--accent-color); font-weight: bold; }
+.surbrillant {
+  color: var(--accent-color);
+}
 
 .carte {
   background: var(--surface-color);
@@ -194,46 +175,37 @@ h3 { color: var(--accent-color); margin-top: 0; text-align: center; }
   text-decoration: none;
 }
 
-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
-th, td { border: 1px solid var(--border-color); padding: 10px; text-align: left; }
-th { background: var(--surface-color); color: var(--accent-color); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
 
-.date-article { color: var(--muted-color); font-size: 0.9em; }
-
-footer { text-align: center; color: var(--muted-color); padding: 20px; }
-
-/* ===== Captures d'écran (preuves) ===== */
-.capture {
-  max-width: 100%;
+th, td {
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  margin: 10px 0;
-  display: block;
+  padding: 10px;
+  text-align: left;
 }
 
-.liste-contact {
-  list-style: none;
-  padding: 0;
-}
-
-.liste-contact li {
-  margin-bottom: 12px;
-}
-
-.ville{
-  font-style: italic;
+th {
+  background: var(--surface-color);
   color: var(--accent-color);
 }
 
-.version-pc i {
-  font-size: 20px;
-  margin-right: 6px;
+.legende {
+  color: var(--muted-color);
+  font-size: 0.9em;
+  font-style: italic;
+  margin: 0 0 12px 0;
 }
 
-.version-mobile {
-  display: none;
+footer {
+  text-align: center;
+  color: var(--muted-color);
+  padding: 20px;
 }
 
+/* Bouton revenir en haut */
 .bouton-haut {
   position: fixed;
   right: 24px;
@@ -267,50 +239,34 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
   transform: translateY(-2px);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
 }
-.bouton-haut.visible { display: block; } 
 
-/* ==== Sur téléphone : uniquement les icônes cliquables ==== */
-@media (max-width: 768px) {
-  .version-pc {
-    display: none;
-  }
-
-  .liste-contact {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 28px;
-    margin-top: 20px;
-  }
-
-  .liste-contact li {
-    margin-bottom: 0;
-  }
-
-  .version-mobile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    text-decoration: none !important;
-  }
-
-  .version-mobile i {
-    font-size: 28px;
-  }
-
-  .bouton-haut {
-    right: 16px;
-    bottom: 16px;
-    width: 42px;
-    height: 42px;
-    font-size: 1em;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
+/* =====================================================================
+   4. ONGLET ACCUEIL
+   ===================================================================== */
+.ville {
+  font-style: italic;
+  color: var(--accent-color);
 }
 
+/* =====================================================================
+   5. ONGLETS PARCOURS, BTS & ÉCOLE
+   ===================================================================== */
+/* Styles spécifiques si besoin */
+
+/* =====================================================================
+   6. ONGLETS E5 & E6 (PREUVES / CAPTURES)
+   ===================================================================== */
+.capture {
+  max-width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  margin: 10px 0;
+  display: block;
+}
+
+/* =====================================================================
+   7. ONGLET VEILLE TECHNOLOGIQUE
+   ===================================================================== */
 #recherche-veille {
   width: 100%;
   padding: 10px 15px;
@@ -327,10 +283,197 @@ footer { text-align: center; color: var(--muted-color); padding: 20px; }
   border-color: var(--accent-color);
 }
 
-/* ===== Légende des photos ===== */
-.legende {
+.date-article {
   color: var(--muted-color);
   font-size: 0.9em;
-  font-style: italic;
-  margin: 0 0 12px 0;
+}
+
+/* =====================================================================
+   8. ONGLET CONTACT
+   ===================================================================== */
+.liste-contact {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.carte-contact {
+  margin: 0;
+  padding: 14px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.carte-contact:first-child {
+  min-width: 310px;
+}
+
+.lien-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.texte-contact {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.bouton-copier {
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* =====================================================================
+   9. RESPONSIVE MOBILE (<= 768px)
+   ===================================================================== */
+@media (max-width: 768px) {
+  /* Header & menu burger */
+  header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .bouton-theme .texte-theme {
+    display: none;
+  }
+
+  .bouton-theme {
+    padding: 6px 10px;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    justify-content: center;
+  }
+
+  .bouton-theme i {
+    font-size: 20px;
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  #menu-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    z-index: 100;
+  }
+
+  #menu-principal.ouvert {
+    display: flex;
+    background-color: var(--surface-color);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 16px;
+    gap: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+
+  #menu-principal .lien-menu {
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+
+  /* Bouton revenir en haut */
+  .bouton-haut {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    font-size: 1em;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Onglet Contact sur mobile */
+  .liste-contact {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .carte-contact {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    position: relative;
+  }
+
+  .carte-contact,
+  .carte-contact:first-child {
+    width: 56px;
+    height: 56px;
+    min-width: 0;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    position: relative;
+  }
+
+  .carte-contact .texte-contact {
+    display: none;
+  }
+
+  .lien-contact {
+    flex: initial;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+  }
+
+  .lien-contact i {
+    font-size: 24px;
+    margin: 0;
+  }
+
+  .bouton-copier {
+    position: absolute;
+    right: -8px;
+    bottom: -8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    background: var(--surface-color);
+    font-size: 0.75em;
+  }
+
+  .bouton-copier .texte-copier {
+    display: none;
+  }
 }

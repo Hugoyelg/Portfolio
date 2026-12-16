@@ -165,3 +165,27 @@ afficherOnglet("accueil");
 // 6. ANNEE DANS LE FOOTER
 // =====================================================================
 document.getElementById("annee").textContent = new Date().getFullYear();
+
+// =====================================================================
+// 7. COPIER L'ADRESSE E-MAIL (ONGLET CONTACT)
+// =====================================================================
+const boutonCopierMail = document.getElementById("copier-mail");
+
+if (boutonCopierMail) {
+  boutonCopierMail.addEventListener("click", function () {
+    const adresse = "gleyhugo6@gmail.com";
+    const texteCopier = boutonCopierMail.querySelector(".texte-copier");
+
+    navigator.clipboard.writeText(adresse).then(function () {
+      if (texteCopier) {
+        const texteInitial = texteCopier.textContent;
+        texteCopier.textContent = "Copié !";
+        setTimeout(function () {
+          texteCopier.textContent = texteInitial;
+        }, 1800);
+      }
+    }).catch(function () {
+      window.location.href = "mailto:" + adresse;
+    });
+  });
+}
