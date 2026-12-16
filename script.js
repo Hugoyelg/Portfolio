@@ -50,13 +50,46 @@ if (boutonBurger && menuPrincipal) {
 }
 
 // =====================================================================
-// 3. VEILLE TECHNOLOGIQUE
+// 3. BOUTON MODE CLAIR/SOMBRE
+// =====================================================================
+
+const boutonTheme = document.getElementById("theme");
+
+function mettreAJourBoutonTheme() {
+  if (!boutonTheme) return;
+  const estClair = document.body.classList.contains("clair");
+  const icone = boutonTheme.querySelector("i");
+  const texte = boutonTheme.querySelector(".texte-theme");
+
+  if (icone) {
+    icone.className = estClair ? "fa fa-moon-o" : "fa fa-sun-o";
+  }
+  if (texte) {
+    texte.textContent = estClair ? "Mode sombre" : "Mode clair";
+  }
+}
+
+if (localStorage.getItem("theme") === "clair") { // choix précédent
+  document.body.classList.add("clair");
+}
+mettreAJourBoutonTheme();
+
+if (boutonTheme) {
+  boutonTheme.addEventListener("click", function () {
+    const clair = document.body.classList.toggle("clair");
+    localStorage.setItem("theme", clair ? "clair" : "sombre");
+    mettreAJourBoutonTheme();
+  });
+}
+
+// =====================================================================
+// 4. VEILLE TECHNOLOGIQUE
 // =====================================================================
 const articlesVeille = [
   {
     titre: "Campagne React2Keys : vol massif de clés API et secrets via la faille React2Shell (CVE-2025-55182)",
     source: "Solutions Numériques",
-    date: "2026-11-30",
+    date: "30/11/2026",
     lien: "https://www.solutions-numeriques.com/react2keys-les-pirates-derobent-50-000-identifiants-et-utilisent-les-ressources-de-leurs-victimes/",
     resume: "Entre le 9 et le 19 novembre 2026, la campagne automatisée React2Keys a exploité la vulnérabilité critique CVE-2025-55182 (RCE sans authentification sur React Server Components / Next.js) pour exfiltrer plus de 50 000 identifiants (cloud, bases de données, GitHub, clés API IA comme OpenAI, Anthropic et Gemini) sur plus de 19 000 hôtes dans plus de 400 organisations, tout en déployant une persistance SSH.",
     interet: "Cela montre qu'une vulnérabilité déjà patchée reste fortement exploitée lorsqu'elle est automatisée et couplée à l'IA, et rappelle qu'il ne suffit pas de mettre à jour les applications web (React/Next.js) ou serveurs — il faut aussi vérifier l'absence de persistance (comme une clé SSH ajoutée) et effectuer une rotation complète de tous les secrets potentiellement exposés."
@@ -64,7 +97,7 @@ const articlesVeille = [
   {
     titre: "NFS2ROOT (CVE-2026-99362) : une faille NFS Linux vieille de 12 ans permettant un accès root à distance",
     source: "Dataconomy FR",
-    date: "2026-11-30",
+    date: "30/11/2026",
     lien: "https://fr.dataconomy.com/2026/11/30/une-faille-nfs-linux-vieille-de-12-ans-permet-a-des-attaquants-distants-dobtenir-un-acces-root-2/",
     resume: "Publiée le 19 novembre 2026 et décrite comme NFS2ROOT par OpenSec, la vulnérabilité critique CVE-2026-99362 est une écriture hors limites dans le tas (heap out-of-bounds write) du serveur NFS du noyau Linux (nfsd) présente depuis 2014 (noyaux 3.16+). Elle permet à un attaquant distant non authentifié de corrompre la mémoire du noyau et d'obtenir les droits root via NFSv4.1/4.2 sur le port TCP 2049, sans exploitation active signalée à ce stade.",
     interet: "Cela montre qu'un composant cœur du système (le serveur NFS dans le noyau Linux) peut abriter pendant plus de dix ans une faille critique d'accès root, et rappelle l'importance de la mise à jour des noyaux, du filtrage réseau (port TCP 2049), de la désactivation des services inutiles et de la surveillance des logs noyau."  
@@ -72,7 +105,7 @@ const articlesVeille = [
   {
     titre: "Des attaquants exploitent une faille critique de Drupal (CVE-2026-132165) pour prendre le contrôle de sites web",
     source: "ITdaily",
-    date: "2026-30-11",
+    date: "30/11/2026",
     lien: "https://itdaily.fr/nouvelles/securite/faille-drupal-installateur-exploitee/",
     resume: "Une vulnérabilité très critique référencée CVE-2026-132165, corrigée par la Drupal Security Team le 18 novembre, fait l'objet d'exploitations par des attaquants cherchant à prendre le contrôle de sites web Drupal sans authentification.",
     interet: "Cela illustre la rapidité avec laquelle les vulnérabilités critiques de CMS web sont exploitées après leur divulgation ou correctif, et souligne l'importance d'une veille régulière et de l'application rapide des mises à jour de sécurité sur les applications hébergées."    

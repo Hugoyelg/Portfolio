@@ -1,4 +1,4 @@
-/* ===== Variables de couleurs ===== */
+/* ===== Variables de couleurs (Mode sombre par defaut)===== */
 :root {
   --bg-color: #0F172A;      /* Fond de page */
   --surface-color: #1E293B; /* Cartes, tableau, en-tête */
@@ -17,6 +17,25 @@ body {
   color: var(--text-color);
   background: var(--bg-color);
   line-height: 1.6;
+}
+
+body.clair {   /* en mode clair, seules les variables changent */ 
+  --bg-color: #F8FAFC;      
+  --surface-color: #FFFFFF; 
+  --accent-color: #D97706;  
+  --text-color: #0F172A;    
+  --muted-color: #475569;   
+  --border-color: #CBD5E1;  
+} 
+
+.bouton-theme {
+  background: none;
+  border: 2px solid var(--text-color);
+  color: var(--text-color);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
 }
 
 a {
@@ -55,12 +74,31 @@ header {
   display: block;
   width: 24px;
   height: 2px;
-  background-color: #ffffff;
+  background-color: var(--text-color);
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 /* Affichage mobile */
 @media (max-width: 768px) {
+
+  .button-theme .texte-theme {
+    display: none; /* Masquer le texte du bouton de thème sur mobile */
+  }
+
+  .button-theme {
+    padding: 6px 10px;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .button-theme i {
+    font-size: 18px;
+  }
+
   header {
     position: relative;
     display: flex;
@@ -92,9 +130,9 @@ header {
   }
   #menu-principal.ouvert {
     display: flex;
-    background-color: #131b2e; /* fond sombre contrasté avec le fond principal */
-    border-top: 1px solid rgba(248, 194, 77, 0.25);
-    border-bottom: 1px solid rgba(248, 194, 77, 0.25);
+    background-color: var(--surface-color); /* fond sombre contrasté avec le fond principal */
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
     padding: 10px 16px;
     gap: 6px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
@@ -139,7 +177,7 @@ main { max-width: 950px; margin: 0 auto; padding: 30px; }
 .onglet.active { display: block; }
 
 h1, h2 { color: var(--text-color); }
-h3 { color: var(--accent-color); margin-top: 0; }
+h3 { color: var(--accent-color); margin-top: 0; text-align: center; }
 .sous-titre { color: var(--accent-color); font-weight: bold; }
 
 .carte {
